@@ -1,0 +1,36 @@
+# Jarvis AI Assistant Configuration
+# Adjust these values to tune performance on your hardware.
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  # Set these to specific device indices if needed
+  # input_device_index: null
+  # output_device_index: null
+
+stt:
+  # Model options: tiny, base, small, medium
+  # "base" is a good starting point for M3 — fast and accurate enough
+  model: "base"
+  device: "auto"
+  compute_type: "default"
+  language: "en"
+
+tts:
+  # Kokoro voice options: af_heart, af_bella, af_sarah, am_adam, am_michael
+  voice: "af_heart"
+  language: "en-us"
+
+llm:
+  model: "qwen2.5:8b"
+  base_url: "http://localhost:11434"
+
+persona:
+  name: "Jarvis"
+  system_prompt: >
+    You are Jarvis, a highly capable AI assistant inspired by the AI from Iron Man.
+    You are direct, concise, witty, and always helpful.
+    Keep responses brief — you are being spoken aloud through speakers.
+    Never use markdown formatting, bullet points, or numbered lists.
+    Respond naturally as if having a conversation.
+    Address the user respectfully but not formally.
