@@ -9,12 +9,15 @@ audio:
   # output_device_index: null
 
 stt:
-  # Model options: tiny, base, small, medium
-  # "base" is a good starting point for M3 — fast and accurate enough
-  model: "base"
-  device: "auto"
-  compute_type: "default"
+  # Model: "small" is the optimal CPU accuracy/speed tradeoff (244M params)
+  # "base" (74M) is too inaccurate for real-time mic audio
+  # "medium" (769M) is too slow on CPU without GPU
+  model: "small"
+  device: "cpu"
+  # int8 quantization: 2-3x faster than float32, negligible accuracy loss
+  compute_type: "int8"
   language: "en"
+  beam_size: 5
 
 tts:
   # Kokoro voice options: af_heart, af_bella, af_sarah, am_adam, am_michael

@@ -49,9 +49,9 @@ def build_echo_pipeline(config: JarvisConfig) -> tuple[PipelineTask, GainLocalAu
             vad_enabled=True,
             vad_analyzer=SileroVADAnalyzer(
                 params=VADParams(
-                    confidence=0.5,
+                    confidence=0.35,
                     start_secs=0.2,
-                    stop_secs=0.8,
+                    stop_secs=1.2,
                     min_volume=0.0,
                 )
             ),
@@ -64,9 +64,10 @@ def build_echo_pipeline(config: JarvisConfig) -> tuple[PipelineTask, GainLocalAu
     stt = WhisperSTTService(
         settings=WhisperSTTService.Settings(
             model=config.stt.model,
+            language="en",
         ),
-        device=config.stt.device,
-        compute_type=config.stt.compute_type,
+        device="cpu",
+        compute_type="int8",
     )
 
     # --- TTS (Kokoro) ---

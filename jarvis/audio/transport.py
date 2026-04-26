@@ -96,12 +96,12 @@ class GainAudioInputTransport(LocalAudioInputTransport):
         audio_16k = soxr.resample(audio, _DEVICE_RATE, _PIPELINE_RATE).astype(np.int16)
         resampled_data = audio_16k.tobytes()
 
-        # 3. Debug logging every ~2 seconds
+        # 3. Debug logging every ~1 second
         self._frame_count += 1
-        if self._frame_count % 100 == 0:
+        if self._frame_count % 50 == 0:
             rms = np.sqrt(np.mean(audio_16k.astype(np.float32) ** 2)) / 32768.0
             peak = np.max(np.abs(audio_16k)) / 32768.0
-            if rms > 0.005:
+            if rms > 0.002:
                 logger.debug(f"🎙️  Audio RMS: {rms:.4f} | Peak: {peak:.4f}")
 
         # 4. Push resampled audio at 16kHz through Pipecat pipeline

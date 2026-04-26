@@ -1,1 +1,1 @@
-# Tools subsystem
+# JARVIS Tools — System-level action modules
